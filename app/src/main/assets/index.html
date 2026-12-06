@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صفحة التصفح</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #14171c; color: #fff; font-family: Arial, Tahoma, sans-serif; }
+  * { -webkit-box-sizing: border-box; box-sizing: border-box; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 26px 16px; text-align: center; }
+  h1 { font-size: 34px; margin: 0 0 20px; }
+  h1 span { color: #4da3ff; }
+  form { margin: 0 0 16px; }
+  input[type=text] { width: 62%; font-size: 26px; padding: 12px 16px; border: 3px solid #3a4150; background: #fff; color: #000; vertical-align: middle; }
+  button { font-size: 26px; padding: 12px 26px; margin-left: 6px; border: 3px solid #2d7fe0; background: #2d7fe0; color: #fff; vertical-align: middle; }
+  .opts { margin-bottom: 22px; font-size: 0; }
+  .opt { display: inline-block; font-size: 21px; padding: 10px 18px; margin: 0 6px 10px; border: 3px solid #2e9e5b; background: #2e9e5b; color: #fff; text-decoration: none; }
+  .opt.off { border-color: #7a7f8a; background: #7a7f8a; }
+  .opt.blue { border-color: #2d7fe0; background: #2d7fe0; }
+  .tiles { font-size: 0; }
+  .tiles a { display: inline-block; width: 30%; margin: 1.5%; padding: 20px 6px; font-size: 24px; background: #232833; color: #fff; text-decoration: none; border: 3px solid #232833; }
+  .tiles a small { display: block; font-size: 18px; color: #9aa4b5; margin-top: 6px; }
+  a:focus, input:focus, button:focus { outline: 5px solid #ffd54a; border-color: #ffd54a; }
+  .hint { margin-top: 24px; font-size: 18px; color: #9aa4b5; line-height: 1.7; }
+
+  #ptr { position: fixed; left: 100px; top: 100px; width: 0; height: 0; z-index: 99999; pointer-events: none;
+         border-left: 14px solid transparent; border-right: 14px solid transparent; border-bottom: 34px solid #ffd54a;
+         -webkit-transform: rotate(-20deg); transform: rotate(-20deg); -webkit-transform-origin: 50% 0; transform-origin: 50% 0; }
+  .hover { outline: 4px solid #ffd54a !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>تصفّح <span>بالعربية</span></h1>
+
+  <form onsubmit="go(); return false;">
+    <input type="text" id="q" dir="auto" placeholder="ابحث أو اكتب عنوان موقع" autocomplete="off">
+    <button type="submit">بحث</button>
+  </form>
+
+  <div class="opts">
+    <a id="tr" class="opt" href="#" onclick="toggleTr(); return false;">الترجمة: مفعّلة</a>
+    <a id="en" class="opt blue" href="#" onclick="nextEngine(); return false;">المحرك: DuckDuckGo</a>
+    <a id="ms" class="opt" href="#" onclick="toggleMouse(); return false;">الفأرة: مفعّلة</a>
+  </div>
+
+  <div class="tiles" id="tiles">
+    <a href="https://www.google.com" data-tr="0">Google<small>بحث</small></a>
+    <a href="https://www.bing.com" data-tr="0">Bing<small>بحث</small></a>
+    <a href="https://html.duckduckgo.com/html/" data-tr="0">DuckDuckGo<small>بحث</small></a>
+    <a href="https://ar.wikipedia.org" data-tr="0">ويكيبيديا<small>موسوعة</small></a>
+    <a href="https://www.aljazeera.net" data-tr="0">الجزيرة<small>أخبار</small></a>
+    <a href="https://www.bbc.com/arabic" data-tr="0">BBC عربي<small>أخبار</small></a>
+    <a href="https://translate.google.com" data-tr="0">ترجمة Google<small>ترجمة</small></a>
+    <a href="https://www.naver.com" data-tr="0">네이버 Naver<small>كوريا (بدون ترجمة)</small></a>
+    <a href="https://www.baidu.com">百度<small>Baidu (قد لا يستقر)</small></a>
+  </div>
+
+  <div class="hint">
+    الأسهم لتحريك الفأرة، OK للنقر. زر القائمة (Menu) أو الرقم 0 لتشغيل/إيقاف الفأرة.<br>
+    داخل خانة البحث: السهم للأعلى/للأسفل يخرجك منها، وزر الرجوع أيضًا.<br>
+    المواقع العربية تُفتح كما هي، والأجنبية تُترجم إذا كانت الترجمة مفعّلة.
+  </div>
+</div>
+
+<div id="ptr"></div>
+
+<script>
+var translate = true, engine = 0, mouseOn = true;
